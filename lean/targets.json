@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-163730-9487-MouradAbbasConjecture51",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, every real $a$ with $0<a\\le n$, and every $A\\in\\Delta_n^s(a)$ that is determined by its spectrum in $\\Delta_n^s$, show that $A$ lies on $[I_n,C_n]$ or that there is a vertex $P$ of $\\Delta_n^s$ with $A\\in[I_n,P]\\cup[C_n,P]$.",
+          "title": "Mourad–Abbas Conjecture 5.1 on positive-trace symmetric doubly stochastic matrices determined by their spectra",
+          "value": "The conjecture tests whether the segment description of the order-three classification extends to every positive-trace slice in higher orders. It connects uniqueness of a spectrum up to permutation similarity with the geometry of the full symmetric doubly stochastic polytope."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 为整数，实数 $a$ 满足 $0<a\\le n$。证明对于每个在 $\\Delta_n^s$ 中由谱确定的 $A\\in\\Delta_n^s(a)$，要么 $A\\in[I_n,C_n]$，要么存在 $\\Delta_n^s$ 的顶点 $P$，使得 $A\\in[I_n,P]\\cup[C_n,P]$。",
+          "title": "Mourad–Abbas 猜想 5.1（正迹对称双随机矩阵的谱确定性）",
+          "value": "该猜想询问三阶分类中的线段描述能否推广到更高阶的每个正迹截面。它把给定谱在置换相似意义下的唯一性与整个对称双随机多面体的几何结构联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bassam Mourad",
+          "Hassan Abbas"
+        ],
+        "locator": "§ 5, Conjecture 5.1, printed p. 10 (PDF page 10).",
+        "path": "README.md",
+        "prior_credit": "Mourad and Abbas establish spectral determination along the identity-to-Cₙ segment in Theorem 2.10. They treat order two in § 3.1 and classify the order-three case in Theorem 3.7. They pose the positive-trace claim in general order in Conjecture 5.1. The cited TrureTuring declaration refutes it at order 8 and trace 1/5.",
+        "revision": "7365d3439d24dfaefc925b9dc945f7808b26483c",
+        "sha256": "4a3934ade0946be18541aad01b4dda927b5c6fcb47a191bfeb481a709ab5789e"
+      },
+      "state": "preparing",
+      "target_digest": "db0158f62a7a3092746bfac500fa98d0bb35edf9b3d9fcc4fc402d505bd818dd"
+    }
+  }
 }
