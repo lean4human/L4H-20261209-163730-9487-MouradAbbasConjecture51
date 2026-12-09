@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$",
+      "id": "order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let deltaSymm : Set (Matrix (Fin n) (Fin n) ℝ) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polytope $\\Delta_n^s$ consists of real symmetric $n\\times n$ matrices with nonnegative entries and every row and column sum equal to $1$.",
+      "id": "symmetric-polytope",
+      "lean_fragment": "    let deltaSymm : Set (Matrix (Fin n) (Fin n) ℝ) :=\n      {A | A ∈ (doublyStochastic ℝ (Fin n) : Set (Matrix (Fin n) (Fin n) ℝ)) ∧ A.IsSymm}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its trace-$a$ slice is $\\Delta_n^s(a)=\\{A\\in\\Delta_n^s:\\operatorname{tr}(A)=a\\}$.",
+      "id": "trace-slice",
+      "lean_fragment": "    let traceSlice (a : ℝ) : Set (Matrix (Fin n) (Fin n) ℝ) :=\n      {A | A ∈ deltaSymm ∧ Matrix.trace A = a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $I_n$ is the identity, and $C_n$ has zero diagonal and off-diagonal entries $1/(n-1)$.",
+      "id": "reference-matrices",
+      "lean_fragment": "    let c : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j => if i = j then 0 else 1 / ((n : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $B=Q^{\\mathsf T}AQ$ for some permutation matrix $Q$.",
+      "id": "permutation-similarity",
+      "lean_fragment": "    let isPermutationallySimilar (A B : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      ∃ σ : Equiv.Perm (Fin n),\n        B = (σ.permMatrix ℝ).transpose * A * σ.permMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $A\\in\\Delta_n^s$ is determined by its spectrum in $\\Delta_n^s$ if every $B\\in\\Delta_n^s$ similar to $A$ satisfies $B=Q^{\\mathsf T}AQ$ for some permutation matrix $Q$. Here similar means $B=S^{-1}AS$ for an invertible real matrix $S$.",
+      "id": "spectral-determination",
+      "lean_fragment": "    let isDS (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      A ∈ deltaSymm ∧\n        ∀ B : Matrix (Fin n) (Fin n) ℝ,\n          B ∈ deltaSymm → IsConj A B → isPermutationallySimilar A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $n\\ge 2$ 为整数，实数 $a$ 满足 $0<a\\le n$。证明对于每个在 $\\Delta_n^s$ 中由谱确定的 $A\\in\\Delta_n^s(a)$",
+      "id": "positive-trace-hypotheses",
+      "lean_fragment": "    ∀ a : ℝ, 0 < a → a ≤ (n : ℝ) →\n      ∀ A : Matrix (Fin n) (Fin n) ℝ, A ∈ traceSlice a → isDS A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下列两种情形至少有一种成立：$A\\in[I_n,C_n]$，或存在 $\\Delta_n^s$ 的顶点 $P$，使得 $A\\in[I_n,P]\\cup[C_n,P]$。",
+      "id": "closed-segment-conclusion",
+      "lean_fragment": "        (A ∈ segment ℝ (1 : Matrix (Fin n) (Fin n) ℝ) c ∨\n          ∃ P : Matrix (Fin n) (Fin n) ℝ, P ∈ deltaSymm.extremePoints ℝ ∧\n            (A ∈ segment ℝ (1 : Matrix (Fin n) (Fin n) ℝ) P ∨ A ∈ segment ℝ c P))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "线段包含端点，顶点指整个多面体 $\\Delta_n^s$ 的极点。",
+      "id": "full-polytope-vertices",
+      "lean_fragment": "        (A ∈ segment ℝ (1 : Matrix (Fin n) (Fin n) ℝ) c ∨\n          ∃ P : Matrix (Fin n) (Fin n) ℝ, P ∈ deltaSymm.extremePoints ℝ ∧\n            (A ∈ segment ℝ (1 : Matrix (Fin n) (Fin n) ℝ) P ∨ A ∈ segment ℝ c P))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-284448853c3f34ba35531606e6c217135d53dac7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition relates the geometry of the full symmetric doubly stochastic polytope to uniqueness up to permutation similarity of a real symmetric doubly stochastic matrix with a given spectrum. The corrected Chinese statement says that at least one of the two alternatives holds, matching the English statement and Lean disjunction.",
+      "credit": "Bassam Mourad and Hassan Abbas posed Conjecture 5.1 in arXiv:1310.1273v1, §5, printed and PDF page 10. Their Theorem 2.10 treats the identity-to-Cₙ segment, §3.1 covers order two, and Theorem 3.7 classifies the order-three matrices. The cited TrureTuring declaration refutes the general conjecture at order eight and trace one fifth.",
+      "motivation": "The order-three classification uses closed segments to describe the symmetric doubly stochastic matrices determined by their spectra. The conjecture asks whether the corresponding necessary segment condition holds at every admissible positive trace in general order.",
+      "statement": "For every integer $n\\ge 2$, every real $a$ with $0<a\\le n$, and every $A\\in\\Delta_n^s(a)$ that is determined by its spectrum in $\\Delta_n^s$, show that $A$ lies on $[I_n,C_n]$ or that there is a vertex $P$ of $\\Delta_n^s$ with $A\\in[I_n,P]\\cup[C_n,P]$.",
+      "title": "Mourad–Abbas Conjecture 5.1 on positive-trace symmetric doubly stochastic matrices determined by their spectra"
+    },
+    "zh": {
+      "contribution": "冻结命题把整个对称双随机多面体的几何与给定谱的实对称双随机矩阵实现在置换相似意义下的唯一性联系起来。中文更正稿以「至少有一种成立」表达两分支析取，与英文题面及 Lean 等义。",
+      "credit": "Bassam Mourad 和 Hassan Abbas 在 arXiv:1310.1273v1 第 5 节印刷及 PDF 第 10 页提出猜想 5.1。定理 2.10 处理从 Iₙ 到 Cₙ 的线段，第 3.1 节处理二阶，定理 3.7 给出三阶矩阵分类。所引 TrureTuring 声明在八阶、迹为五分之一处否证一般猜想。",
+      "motivation": "论文用闭线段描述三阶对称双随机矩阵中由谱确定的矩阵。猜想询问相应的线段必要条件是否在一般阶数的每个正迹截面中成立。",
+      "statement": "设 $n\\ge 2$ 为整数，实数 $a$ 满足 $0<a\\le n$。证明对于每个在 $\\Delta_n^s$ 中由谱确定的 $A\\in\\Delta_n^s(a)$，下列两种情形至少有一种成立：$A\\in[I_n,C_n]$，或存在 $\\Delta_n^s$ 的顶点 $P$，使得 $A\\in[I_n,P]\\cup[C_n,P]$。",
+      "title": "Mourad–Abbas 猜想 5.1（正迹对称双随机矩阵的谱确定性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-163730-9487-MouradAbbasConjecture51",
+  "review_scope": {
+    "boundary_cases": "The conjecture covers n = 2 and a = n, with 0 excluded by 0 < a. A closed segment contains both endpoints, including its single endpoint when the endpoints coincide. At a = n and A = Iₙ the two alternatives both hold with P = Iₙ.",
+    "correspondence": {
+      "conclusion": "Each eligible A lies on the closed segment [Iₙ,Cₙ] or admits a vertex P of the full symmetric polytope with A on the union of [Iₙ,P] and [Cₙ,P]. Both alternatives may hold, as the corrected Chinese wording states.",
+      "correspondence": "Each clause has a verbatim excerpt of the revision 3 manuscript and a verbatim fragment of the frozen Target.lean. The corrected Chinese hypotheses and conclusion preserve the real trace bounds, ambient comparison class, inclusive disjunction and scope of the existential vertex.",
+      "definitions": "The real symmetric doubly stochastic set, real trace slice, reference matrices, similarity, permutation similarity, DS, closed segments and ambient extreme points use the same objects as the source.",
+      "hypotheses": "The universal domain uses n ≥ 2 and 0 < a ≤ n. A has trace a in the symmetric polytope and is DS among all matrices of that ambient set.",
+      "reviewer": "site-review-1P9Lk9181GZrgsWSyMaiWaj8GoacYlEHK9iqPk_WXP8",
+      "scope": "The source wording “the only elements” requires the listed segment membership of each eligible matrix. Section 5 poses the regular-graph and zero-trace questions separately. The bilingual value copy is a pending editorial correction, with the proof obligation fixed by the audited statement and assumptions.",
+      "source_statement": "Conjecture 5.1 of arXiv:1310.1273v1, §5, printed and PDF page 10, archived text lines 498–499. Section 1, pages 1–2, defines the matrices, trace slice and spectral determination. Section 3, page 5, identifies the ambient polytope whose vertices the conjecture uses."
+    },
+    "dependencies": "The frozen target uses Mathlib real matrices, stochasticity, symmetry, unit conjugacy, permutation matrices, segments and extreme points. The cited TrureTuring result is used in the candidate disproof.",
+    "domains": "The order is a natural number at least two, and trace is real. Candidate matrices, comparison matrices and vertices all use real Fin n square matrices.",
+    "nonvacuity": "For each n ≥ 2 and 0 < a ≤ n, the convex combination (a/n)Iₙ + (1 − a/n)Cₙ has trace a and is DS by Theorem 2.10. At a = n, Iₙ is fixed by ordinary similarity, and its off-diagonal zeros and the row sums force any convex decomposition in the full polytope to be trivial.",
+    "preparer": "site-publication-284448853c3f34ba35531606e6c217135d53dac7",
+    "reviewer": "site-review-1P9Lk9181GZrgsWSyMaiWaj8GoacYlEHK9iqPk_WXP8",
+    "source_sha256": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961",
+    "target_digest": "db0158f62a7a3092746bfac500fa98d0bb35edf9b3d9fcc4fc402d505bd818dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bassam Mourad",
+      "Hassan Abbas"
+    ],
+    "locator": "§ 5, Conjecture 5.1, printed p. 10 (PDF page 10).",
+    "path": "README.md",
+    "prior_credit": "Mourad and Abbas establish spectral determination along the identity-to-Cₙ segment in Theorem 2.10. They treat order two in § 3.1 and classify the order-three case in Theorem 3.7. They pose the positive-trace claim in general order in Conjecture 5.1. The cited TrureTuring declaration refutes it at order 8 and trace 1/5.",
+    "revision": "284448853c3f34ba35531606e6c217135d53dac7",
+    "sha256": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961"
+  },
+  "source_digest": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961",
+  "sources": {
+    "README.md": {
+      "sha256": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.DoublyStochasticMatrix\nimport Mathlib.Analysis.Convex.Extreme\n\n/-- Mourad and Abbas, arXiv:1310.1273v1, Conjecture 5.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let deltaSymm : Set (Matrix (Fin n) (Fin n) ℝ) :=\n      {A | A ∈ (doublyStochastic ℝ (Fin n) : Set (Matrix (Fin n) (Fin n) ℝ)) ∧ A.IsSymm}\n    let traceSlice (a : ℝ) : Set (Matrix (Fin n) (Fin n) ℝ) :=\n      {A | A ∈ deltaSymm ∧ Matrix.trace A = a}\n    let c : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j => if i = j then 0 else 1 / ((n : ℝ) - 1)\n    let isPermutationallySimilar (A B : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      ∃ σ : Equiv.Perm (Fin n),\n        B = (σ.permMatrix ℝ).transpose * A * σ.permMatrix ℝ\n    let isDS (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      A ∈ deltaSymm ∧\n        ∀ B : Matrix (Fin n) (Fin n) ℝ,\n          B ∈ deltaSymm → IsConj A B → isPermutationallySimilar A B\n    ∀ a : ℝ, 0 < a → a ≤ (n : ℝ) →\n      ∀ A : Matrix (Fin n) (Fin n) ℝ, A ∈ traceSlice a → isDS A →\n        (A ∈ segment ℝ (1 : Matrix (Fin n) (Fin n) ℝ) c ∨\n          ∃ P : Matrix (Fin n) (Fin n) ℝ, P ∈ deltaSymm.extremePoints ℝ ∧\n            (A ∈ segment ℝ (1 : Matrix (Fin n) (Fin n) ℝ) P ∨ A ∈ segment ℝ c P))\n",
+    "state": "preparing",
+    "target_digest": "db0158f62a7a3092746bfac500fa98d0bb35edf9b3d9fcc4fc402d505bd818dd"
+  },
+  "target_id": "proposition"
+}
