@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order two is included explicitly, as in the definition of Cₙ on page 1. Orders below two lie outside that definition.",
+      "clause": "order",
+      "conclusion": "The same order indexes the ambient polytope, the candidates, the comparison matrices and the segment endpoints.",
+      "definitions": "Fin n supplies n row and column indices for each real square matrix in the statement.",
+      "dependencies": "Finite matrix indexing and the coercion of n into ℝ supply the sizes and real bounds used below.",
+      "hypotheses": "The order bound supplies the setting for Cₙ and is imposed before the trace and matrix variables.",
+      "nonvacuity": "Order two is an admissible instance, with the identity as a real symmetric doubly stochastic matrix.",
+      "quantifiers": "The outer binder ranges over every natural number n with 2 ≤ n, covering all integers in the source order range.",
+      "scope_and_credit": "Page 1 fixes the order convention for Cₙ in the general-order conjecture stated by Mourad and Abbas on page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonnegativity includes zero entries, so boundary matrices and matrices with zero off-diagonal blocks are in scope.",
+      "clause": "symmetric-polytope",
+      "conclusion": "The ambient set also supplies the extreme points that appear in the two alternatives involving P.",
+      "definitions": "Mathlib doublyStochastic requires nonnegative entries and both sets of sums to equal one. A.IsSymm supplies symmetry.",
+      "dependencies": "The DoublyStochasticMatrix import supplies the stochastic set, and Matrix.IsSymm supplies the transpose equality.",
+      "hypotheses": "Membership in the trace slice and the inner restriction on comparison matrices use this same ambient definition.",
+      "nonvacuity": "The identity belongs to the ambient set at every admissible order, since it is symmetric and all stochastic sums are one.",
+      "quantifiers": "The set comprehension ranges over real square matrices with rows and columns indexed by Fin n.",
+      "scope_and_credit": "Section 1 on page 1 defines the full symmetric polytope used by Mourad and Abbas throughout the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set definition is meaningful at a = 0, and the later strict inequality limits the conjecture to a > 0.",
+      "clause": "trace-slice",
+      "conclusion": "The conclusion classifies the eligible A by segment membership, with vertices taken from the full polytope.",
+      "definitions": "The slice intersects the full symmetric polytope with the single real equation Matrix.trace A = a.",
+      "dependencies": "Matrix.trace is the sum of the diagonal entries of the finite real matrix, as used in the source slice.",
+      "hypotheses": "The outer conjecture requires membership of A in this slice. The comparison B is quantified in the full ambient polytope.",
+      "nonvacuity": "At a = n the identity exhibits a member of the slice for every n ≥ 2, with trace equal to the number of indices.",
+      "quantifiers": "For each real parameter a, the set comprehension tests every matrix of the fixed order for the prescribed trace.",
+      "scope_and_credit": "Section 1 on page 1 defines the trace slices. Section 5 asks about the zero slice separately in Question (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the off-diagonal entries are one. The segment includes both of its endpoints by definition.",
+      "clause": "reference-matrices",
+      "conclusion": "The conclusion uses Iₙ and Cₙ as fixed endpoints alongside the existential vertex where applicable.",
+      "definitions": "The branch at i = j gives zero and the other branch gives the real fraction 1/(n−1). The matrix 1 is Iₙ.",
+      "dependencies": "The matrix unit and finite indexing give Iₙ. Real coercion before subtraction gives the stated denominator for Cₙ.",
+      "hypotheses": "The order hypothesis 2 ≤ n makes the real denominator positive and the stated construction meaningful.",
+      "nonvacuity": "The identity is stochastic and Cₙ has n−1 off-diagonal entries summing to one in each row and column.",
+      "quantifiers": "For every allowed n, the definition of c supplies an entry for each pair i, j of finite indices.",
+      "scope_and_credit": "The definitions come from §1, page 1. Theorem 2.10 proves spectral determination along the Iₙ-to-Cₙ segment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation handles B = A, including boundary matrices and admissible degeneracies of the spectrum.",
+      "clause": "permutation-similarity",
+      "conclusion": "A witness establishes precisely the permutation similarity required in the definition of spectral determination.",
+      "definitions": "The equation uses the transpose of the permutation matrix on the left and that same matrix on the right.",
+      "dependencies": "Equiv.Perm and permMatrix encode a permutation matrix with its transpose equal to its inverse.",
+      "hypotheses": "This existence condition is required of each B which belongs to the ambient set and is similar to A.",
+      "nonvacuity": "The identity permutation is a witness for the self-comparison, so this condition has an instance in the ambient set.",
+      "quantifiers": "For each eligible comparison B the definition permits a permutation σ of the entire finite index set.",
+      "scope_and_credit": "The equation follows the opening definition on page 2 by Mourad and Abbas. Q in the manuscript denotes the matrix of σ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues and reducible symmetric matrices remain in scope. The definition also includes the self-comparison.",
+      "clause": "spectral-determination",
+      "conclusion": "Each such B must be permutation similar to A. This condition qualifies A for the conjecture’s implication.",
+      "definitions": "IsConj is unit conjugacy in the real matrix monoid. Inverting the witnessing unit gives the displayed similarity orientation when needed.",
+      "dependencies": "Unit conjugacy uses arbitrary invertible real matrices. Real symmetric diagonalization also identifies ordinary similarity with equality of spectra.",
+      "hypotheses": "A belongs to the ambient set and B is tested when it belongs to that set and is ordinarily similar to A.",
+      "nonvacuity": "The identity is spectrally determined because conjugation by any invertible matrix fixes it.",
+      "quantifiers": "IsDS quantifies over every same-order real B, and the restriction selects B in the full symmetric polytope.",
+      "scope_and_credit": "Page 2 defines DS in the symmetric ambient set. Its separate open question concerns transfer to the larger class of all doubly stochastic matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower trace bound is strict and the upper bound is inclusive. The paper’s zero-trace Question (2) is separate.",
+      "clause": "positive-trace-hypotheses",
+      "conclusion": "For every A fulfilling those hypotheses, the remaining obligation is the disjunction of the three prescribed segment types.",
+      "definitions": "The Chinese statement and assumptions use the same real trace, symmetric polytope, trace slice, ordinary similarity and DS comparison class as the frozen Lean definitions.",
+      "dependencies": "Trace and comparison conditions reuse the manuscript definitions from pages 1 and 2 under finite real matrix indexing.",
+      "hypotheses": "The corrected Chinese text retains the bound n ≥ 2 and requires 0 < a ≤ n, trace-slice membership of A, and spectral determination in the entire symmetric polytope.",
+      "nonvacuity": "For n ≥ 2 and a = n the identity satisfies the slice and spectral hypotheses, and belongs to the first segment.",
+      "quantifiers": "The Lean binders quantify universally over each real a and each real square A of the previously fixed order.",
+      "scope_and_credit": "The positive trace range is the exact range in Conjecture 5.1 on page 10, with order inherited from page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a = n, A = Iₙ lies on [Iₙ,Cₙ]. The ambient vertex P = Iₙ also gives A ∈ [Iₙ,P], so the assumptions allow both branches to hold at once.",
+      "clause": "closed-segment-conclusion",
+      "conclusion": "The Chinese phrase “至少有一种成立” gives the inclusive outer disjunction. The union of the two segments in the existential branch is the inner Lean disjunction with the same P.",
+      "definitions": "Real segment membership is membership in the closed affine segment between the two named endpoints.",
+      "dependencies": "Mathlib segment and extremePoints ℝ encode the closed convex geometry in the real vector space of matrices.",
+      "hypotheses": "The disjunction is required under the trace-slice and DS premises, with extreme-point membership required of P in the second branch.",
+      "nonvacuity": "For any n ≥ 2, the identity satisfies the trace and DS hypotheses at a = n because similarity fixes it. The identity belongs to each segment used to witness the two branches.",
+      "quantifiers": "After n, a and A are fixed, the second disjunct permits an existential P that may depend on A.",
+      "scope_and_credit": "The words “the only elements” in Mourad and Abbas, Conjecture 5.1, assert the segment condition as necessary. The fixed TrureTuring result refutes the implication at n = 8 and a = 1/5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed segments allow A to be an endpoint. Choosing P = Iₙ is permitted, and [Iₙ,Iₙ] contains the identity.",
+      "clause": "full-polytope-vertices",
+      "conclusion": "The segments through P have Iₙ and Cₙ as the other endpoints, with the same P under the inner disjunction.",
+      "definitions": "The Chinese assumptions specify “整个多面体” and closed segments. The Lean extreme point predicate is applied to deltaSymm, the whole symmetric doubly stochastic polytope.",
+      "dependencies": "The Mathlib Extreme import provides the real-linear extreme-point predicate applied to the ambient set.",
+      "hypotheses": "The trace condition applies to A. The condition on P is extreme-point membership in the ambient polytope.",
+      "nonvacuity": "The ambient polytope has the vertex Iₙ. In any strict convex combination giving Iₙ, nonnegative off-diagonal entries must vanish in both summands, and row sums then force both summands to equal Iₙ.",
+      "quantifiers": "The second disjunct requires one P of the same real matrix type and shares it between the last two alternatives.",
+      "scope_and_credit": "Section 3, page 5 discusses vertices of the full symmetric polytope. Conjecture 5.1 names that same polytope on page 10.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c802f75fb82108ea2e7b3086fdf5008065b1707c490d56c2fe100242728f99ff",
+  "repository": "lean4human/L4H-20261209-163730-9487-MouradAbbasConjecture51",
+  "reviewer_operation": "site-review-1P9Lk9181GZrgsWSyMaiWaj8GoacYlEHK9iqPk_WXP8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the admissible order, the whole symmetric doubly stochastic polytope, real trace slices, the fixed endpoints, ordinary and permutation similarity, spectral determination, the positive-trace hypotheses, and the inclusive segment alternatives with the ambient vertex condition. They match the necessary condition in arXiv:1310.1273v1, §5, printed and PDF page 10, lines 498–499 of the archived text, using the definitions on pages 1–2 and the vertex context on page 5. Revision 3 says in Chinese that at least one alternative holds. At a = n with A = P = Iₙ both hold. The corrected Chinese statement and assumptions are equivalent to the frozen Lean proposition. The pending bilingual value edits concern the description of uniqueness of matrix realizations and have no effect on the frozen proof obligation or this supported source correspondence.",
+  "source_digest": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961",
+  "target_id": "proposition"
+}

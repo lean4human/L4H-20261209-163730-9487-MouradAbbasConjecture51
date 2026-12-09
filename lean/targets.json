@@ -24,6 +24,30 @@
           "value": "该猜想询问三阶分类中的线段描述能否推广到更高阶的每个正迹截面。它把给定谱在置换相似意义下的唯一性与整个对称双随机多面体的几何结构联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The conjecture covers n = 2 and a = n, with 0 excluded by 0 < a. A closed segment contains both endpoints, including its single endpoint when the endpoints coincide. At a = n and A = Iₙ the two alternatives both hold with P = Iₙ.",
+        "correspondence": {
+          "conclusion": "Each eligible A lies on the closed segment [Iₙ,Cₙ] or admits a vertex P of the full symmetric polytope with A on the union of [Iₙ,P] and [Cₙ,P]. Both alternatives may hold, as the corrected Chinese wording states.",
+          "correspondence": "Each clause has a verbatim excerpt of the revision 3 manuscript and a verbatim fragment of the frozen Target.lean. The corrected Chinese hypotheses and conclusion preserve the real trace bounds, ambient comparison class, inclusive disjunction and scope of the existential vertex.",
+          "definitions": "The real symmetric doubly stochastic set, real trace slice, reference matrices, similarity, permutation similarity, DS, closed segments and ambient extreme points use the same objects as the source.",
+          "hypotheses": "The universal domain uses n ≥ 2 and 0 < a ≤ n. A has trace a in the symmetric polytope and is DS among all matrices of that ambient set.",
+          "reviewer": "site-review-1P9Lk9181GZrgsWSyMaiWaj8GoacYlEHK9iqPk_WXP8",
+          "scope": "The source wording “the only elements” requires the listed segment membership of each eligible matrix. Section 5 poses the regular-graph and zero-trace questions separately. The bilingual value copy is a pending editorial correction, with the proof obligation fixed by the audited statement and assumptions.",
+          "source_statement": "Conjecture 5.1 of arXiv:1310.1273v1, §5, printed and PDF page 10, archived text lines 498–499. Section 1, pages 1–2, defines the matrices, trace slice and spectral determination. Section 3, page 5, identifies the ambient polytope whose vertices the conjecture uses."
+        },
+        "dependencies": "The frozen target uses Mathlib real matrices, stochasticity, symmetry, unit conjugacy, permutation matrices, segments and extreme points. The cited TrureTuring result is used in the candidate disproof.",
+        "domains": "The order is a natural number at least two, and trace is real. Candidate matrices, comparison matrices and vertices all use real Fin n square matrices.",
+        "evidence": {
+          "audit_sha256": "001b1bda7f3ceaedfc11d43319f0c05f6a7c7a40fa6a444b19d8cd611e2229b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c802f75fb82108ea2e7b3086fdf5008065b1707c490d56c2fe100242728f99ff"
+        },
+        "nonvacuity": "For each n ≥ 2 and 0 < a ≤ n, the convex combination (a/n)Iₙ + (1 − a/n)Cₙ has trace a and is DS by Theorem 2.10. At a = n, Iₙ is fixed by ordinary similarity, and its off-diagonal zeros and the row sums force any convex decomposition in the full polytope to be trivial.",
+        "preparer": "site-publication-284448853c3f34ba35531606e6c217135d53dac7",
+        "reviewer": "site-review-1P9Lk9181GZrgsWSyMaiWaj8GoacYlEHK9iqPk_WXP8",
+        "source_sha256": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961",
+        "target_digest": "db0158f62a7a3092746bfac500fa98d0bb35edf9b3d9fcc4fc402d505bd818dd"
+      },
       "source": {
         "authors": [
           "Bassam Mourad",
@@ -35,7 +59,7 @@
         "revision": "284448853c3f34ba35531606e6c217135d53dac7",
         "sha256": "bc008e082f97085f856438859d3edd238af7ff32c83e46a5b3a3eec1c5d08961"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db0158f62a7a3092746bfac500fa98d0bb35edf9b3d9fcc4fc402d505bd818dd"
     }
   }
